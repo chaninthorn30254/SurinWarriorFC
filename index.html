@@ -16,10 +16,10 @@
   <!-- Google Fonts: Kanit (หัวข้อ) และ Prompt (เนื้อหา) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://googleapis.com" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -82,14 +82,14 @@
       box-shadow: var(--gold-glow);
     }
 
-    /* แอนิเมชันเบาๆ ไม่หน่วงเครื่อง */
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeSlideUp 0.42s ease-out forwards;
+      animation: fadeSlideUp 0.4s ease-out forwards;
     }
+
     .card-hover {
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
@@ -102,7 +102,6 @@
       box-shadow: 0 14px 30px -10px rgba(229, 178, 46, 0.22);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #0A1A4F; }
     ::-webkit-scrollbar-thumb { background: #E5B22E; border-radius: 4px; }
@@ -116,7 +115,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20">
         <!-- โลโก้ + ชื่อสโมสร -->
-        <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group shrink-0">
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group shrink-0">
           <div id="header-logo" class="w-11 h-11 md:w-12 md:h-12 transition-transform group-hover:scale-105"></div>
           <div>
             <div class="font-heading font-extrabold italic text-lg md:text-xl tracking-wide leading-none text-white">
@@ -140,17 +139,14 @@
 
         <!-- ปุ่มขวา: สลับภาษา / Dark-Light / ตะกร้า / สมาชิก / Hamburger -->
         <div class="flex items-center gap-2">
-          <!-- ปุ่มสลับภาษา TH / EN -->
           <button id="lang-toggle" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-gold/50 bg-royal/40 hover:bg-gold hover:text-navy font-semibold text-xs transition" aria-label="Switch Language">
             TH / EN
           </button>
 
-          <!-- ปุ่มสลับโหมด Dark/Light -->
           <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-lg border border-white/15 hover:border-gold text-gold transition" aria-label="Toggle Dark/Light Theme" title="สลับโหมดกลางวัน/กลางคืน">
             <span id="theme-icon">🌙</span>
           </button>
 
-          <!-- ปุ่มตะกร้าสินค้า -->
           <button onclick="openCartDrawer()" class="relative p-2 rounded-lg border border-white/15 hover:border-gold text-white transition" aria-label="Shopping Cart">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
@@ -158,13 +154,12 @@
             <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-gold text-navy text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
           </button>
 
-          <!-- ปุ่มเข้าสู่ระบบ / บัญชีของฉัน -->
           <button id="auth-header-btn" onclick="handleAuthHeaderClick()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gold text-navy hover:bg-gold-light font-semibold text-xs md:text-sm transition">
             <span id="auth-header-label" data-i18n="nav_login">เข้าสู่ระบบ</span>
           </button>
 
-          <!-- Hamburger (Mobile/Tablet) -->
-          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg border border-white/20 text-white hover:border-gold" aria-label="Menu">
+          <!-- ปุ่ม Hamburger สำหรับมือถือ/แท็บเล็ต -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg border border-white/15 hover:border-gold text-white" aria-label="Menu">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -173,162 +168,11 @@
       </div>
     </div>
 
-    <!-- เมนูมือถือ (Drawer) -->
-    <div id="mobile-menu" class="hidden xl:hidden bg-navy border-t border-gold/30 px-4 py-4 space-y-2">
-      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/50" data-i18n="nav_home">หน้าแรก</button>
-      <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/50" data-i18n="nav_about">เกี่ยวกับสโมสร</button>
-      <button onclick="navigateTo('club'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/50" data-i18n="nav_club">นักเตะ / ตารางแข่ง / ข่าวสาร</button>
-      <button onclick="navigateTo('services'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/50" data-i18n="nav_services">บริการและแพ็กเกจ</button>
-      <button onclick="navigateTo('shop'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/50" data-i18n="nav_shop">สินค้า</button>
-      <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/50" data-i18n="nav_contact">ติดต่อเรา</button>
-      <button id="mobile-auth-btn" onclick="handleAuthHeaderClick(); toggleMobileMenu()" class="w-full text-center px-3 py-2.5 rounded-lg bg-gold text-navy font-bold mt-2">เข้าสู่ระบบ / สมัครสมาชิก</button>
-    </div>
-  </header>
-
-  <!-- ==================== MAIN CONTENT AREA ==================== -->
-  <main id="app-main" class="flex-1">
-
-    <!-- ==================== 1. หน้าแรก (HOME) ==================== -->
-    <section id="view-home" class="view-section animate-fade-up">
-      <!-- HERO SECTION -->
-      <div class="stadium-hero-bg relative overflow-hidden border-b-4 border-gold text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24 relative z-10">
-          <div class="grid lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/50 text-gold text-xs md:text-sm font-semibold tracking-wider uppercase">
-                <span>⚡</span>
-                <span data-i18n="hero_badge">Official Club Website • SWFC</span>
-              </div>
-              <h1 class="font-heading font-extrabold italic text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
-                SURIN <span class="text-gold">WARRIOR FC</span>
-                <span class="block text-2xl sm:text-3xl lg:text-4xl text-slate-200 mt-1 not-italic font-bold" data-i18n="club_name_th">สุรินทร์ วอริเออร์ เอฟซี</span>
-              </h1>
-              <p class="text-gold font-heading italic font-bold text-xl sm:text-2xl" data-i18n="hero_slogan">
-                "Pride of the City — ความภาคภูมิใจของเมืองเรา • เชียร์สุรินทร์ไปด้วยกัน!"
-              </p>
-              <p class="text-slate-300 max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base leading-relaxed" data-i18n="club_desc">
-                สโมสรฟุตบอลที่มุ่งมั่นสร้างความสุขและแรงบันดาลใจผ่านกีฬาฟุตบอล พร้อมเป็นพลังของชาวสุรินทร์สู่ความสำเร็จในอนาคต
-              </p>
-              <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
-                <button onclick="navigateTo('services', 'tickets')" class="px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy font-heading font-bold text-base shadow-lg gold-border-glow transition transform hover:scale-105" data-i18n="btn_buy_ticket">
-                  🎟️ ซื้อตั๋วเข้าชม
-                </button>
-                <button onclick="navigateTo('services', 'academy')" class="px-7 py-3.5 rounded-xl bg-royal/80 hover:bg-royal border-2 border-gold/70 text-white font-heading font-bold text-base transition transform hover:scale-105" data-i18n="btn_join_academy">
-                  ⚽ สมัครอะคาเดมี
-                </button>
-              </div>
-            </div>
-
-            <!-- โลโก้ใหญ่ + เสื้อแข่งโชว์ -->
-            <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
-              <div class="relative flex items-center justify-center">
-                <div class="absolute w-72 h-72 rounded-full bg-gold/20 blur-3xl"></div>
-                <div id="hero-logo" class="w-56 h-56 sm:w-72 sm:h-72 relative z-10 drop-shadow-2xl"></div>
-              </div>
-              <div class="mt-4 text-center text-xs text-gold/80 tracking-widest uppercase font-semibold">
-                EST. SURIN • PRIDE OF THE CITY
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- การ์ดนัดต่อไป (COUNTDOWN) + ผลการแข่งขันล่าสุด -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div class="grid lg:grid-cols-12 gap-6">
-          <!-- นัดต่อไป พร้อมนับถอยหลัง -->
-          <div class="lg:col-span-7 bg-white dark:bg-navy rounded-2xl border-2 border-gold shadow-xl p-6 md:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-royal text-white text-xs font-bold uppercase tracking-wider" data-i18n="next_match_label">นัดต่อไป • NEXT MATCH</span>
-              <span id="next-match-comp" class="text-xs font-semibold text-gold bg-navy dark:bg-dark-stadium px-3 py-1 rounded-full"></span>
-            </div>
-            <div id="next-match-teams" class="grid grid-cols-3 items-center text-center gap-3 my-4"></div>
-            <div id="next-match-meta" class="text-center text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5"></div>
-            <!-- Countdown -->
-            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
-              <div class="bg-slate-100 dark:bg-dark-stadium border border-gold/40 rounded-xl p-2.5 text-center">
-                <div id="cd-days" class="font-heading font-extrabold text-2xl sm:text-3xl text-navy dark:text-gold">00</div>
-                <div class="text-[11px] uppercase text-slate-500 dark:text-slate-400" data-i18n="cd_days">วัน</div>
-              </div>
-              <div class="bg-slate-100 dark:bg-dark-stadium border border-gold/40 rounded-xl p-2.5 text-center">
-                <div id="cd-hours" class="font-heading font-extrabold text-2xl sm:text-3xl text-navy dark:text-gold">00</div>
-                <div class="text-[11px] uppercase text-slate-500 dark:text-slate-400" data-i18n="cd_hours">ชั่วโมง</div>
-              </div>
-              <div class="bg-slate-100 dark:bg-dark-stadium border border-gold/40 rounded-xl p-2.5 text-center">
-                <div id="cd-mins" class="font-heading font-extrabold text-2xl sm:text-3xl text-navy dark:text-gold">00</div>
-                <div class="text-[11px] uppercase text-slate-500 dark:text-slate-400" data-i18n="cd_mins">นาที</div>
-              </div>
-              <div class="bg-slate-100 dark:bg-dark-stadium border border-gold/40 rounded-xl p-2.5 text-center">
-                <div id="cd-secs" class="font-heading font-extrabold text-2xl sm:text-3xl text-navy dark:text-gold">00</div>
-                <div class="text-[11px] uppercase text-slate-500 dark:text-slate-400" data-i18n="cd_secs">วินาที</div>
-              </div>
-            </div>
-            <div class="mt-5 text-center">
-              <button onclick="navigateTo('services', 'tickets')" class="px-6 py-2.5 rounded-xl bg-navy dark:bg-gold text-white dark:text-navy font-bold text-sm hover:opacity-90 transition" data-i18n="btn_book_seat">จองตั๋วเข้าชมนัดนี้</button>
-            </div>
-          </div>
-
-          <!-- ผลการแข่งขันล่าสุด -->
-          <div class="lg:col-span-5 bg-navy text-white rounded-2xl border-2 border-royal shadow-xl p-6 md:p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-bold uppercase" data-i18n="last_result_label">ผลการแข่งขันล่าสุด</span>
-                <span id="last-match-comp" class="text-xs text-slate-300"></span>
-              </div>
-              <div id="last-match-box" class="my-4"></div>
-            </div>
-            <button onclick="navigateTo('club')" class="w-full py-2.5 rounded-xl border border-gold text-gold hover:bg-gold hover:text-navy font-semibold text-sm transition" data-i18n="btn_all_fixtures">
-              ดูตารางแข่งและคะแนนทั้งหมด →
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ข่าวเด่น 3 ข่าว -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="flex items-end justify-between mb-8">
-          <div>
-            <span class="text-royal dark:text-gold font-bold text-xs uppercase tracking-widest">SWFC NEWSROOM</span>
-            <h2 class="font-heading italic font-extrabold text-3xl md:text-4xl text-navy dark:text-white mt-1" data-i18n="home_news_title">ข่าวเด่นสโมสร</h2>
-          </div>
-          <button onclick="navigateTo('club', 'news')" class="text-sm font-semibold text-royal dark:text-gold hover:underline" data-i18n="btn_view_all">ดูทั้งหมด →</button>
-        </div>
-        <div id="home-news-grid" class="grid md:grid-cols-3 gap-6"></div>
-      </div>
-
-      <!-- ส่วนแนะนำ 4 บริการหลัก -->
-      <div class="bg-navy text-white py-16 border-y-2 border-gold/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-gold font-bold text-xs uppercase tracking-widest">CLUB SERVICES & PACKAGES</span>
-            <h2 class="font-heading italic font-extrabold text-3xl md:text-4xl mt-1" data-i18n="home_services_title">4 บริการหลักเพื่อชาวสุรินทร์</h2>
-            <p class="text-slate-300 text-sm mt-2" data-i18n="home_services_sub">ครอบคลุมทั้งแฟนบอลทุกวัย ครอบครัว เยาวชน 7-18 ปี และพันธมิตรธุรกิจในจังหวัด</p>
-          </div>
-          <div id="home-services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-        </div>
-      </div>
-
-      <!-- แถบโลโก้สปอนเซอร์ -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div class="text-center mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-gold" data-i18n="sponsors_title">พันธมิตรและผู้สนับสนุนอย่างเป็นทางการ</p>
-        </div>
-        <div id="sponsors-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center"></div>
-      </div>
-
-      <!-- แบนเนอร์ชวนสมัครสมาชิก -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div class="rounded-3xl bg-gradient-to-r from-navy via-royal to-navy border-2 border-gold p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-          <div class="space-y-2 text-center md:text-left">
-            <h3 class="font-heading italic font-extrabold text-2xl md:text-3xl text-gold" data-i18n="banner_member_title">ร่วมเป็นส่วนหนึ่งของครอบครัว SWFC Official Member</h3>
-            <p class="text-slate-200 text-sm md:text-base max-w-2xl" data-i18n="banner_member_desc">สมัครสมาชิกฟรีวันนี้ เพื่อจัดการตั๋วเข้าชม Season Pass ติดตามสถานะอะคาเดมี และรับสิทธิพิเศษสินค้าลิขสิทธิ์ก่อนใคร</p>
-          </div>
-          <button onclick="openAuthModal('register')" class="shrink-0 px-8 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy font-heading font-bold text-base transition shadow-lg" data-i18n="btn_register_now">
-            สมัครสมาชิกฟรี
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. เกี่ยวกับสโมสร (ABOUT) ==================== -->
-    <section id="view-about" clas
+    <!-- เมนูมือถือ (Dropdown) -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-navy border-t border-gold/30 px-4 py-3 space-y-1">
+      <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/60" data-i18n="nav_home">หน้าแรก</button>
+      <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav="about" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/60" data-i18n="nav_about">เกี่ยวกับสโมสร</button>
+      <button onclick="navigateTo('club'); toggleMobileMenu();" data-nav="club" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/60" data-i18n="nav_club">นักเตะ / ตารางแข่ง / ข่าวสาร</button>
+      <button onclick="navigateTo('services'); toggleMobileMenu();" data-nav="services" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/60" data-i18n="nav_services">บริการและแพ็กเกจ</button>
+      <button onclick="navigateTo('shop'); toggleMobileMenu();" data-nav="shop" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/60" data-i18n="nav_shop">สินค้า</button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu();" data-nav="contact" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal/60" data-i18n="nav_contact">ติดต่อเรา</button>
